@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - First version of the Apple Santé integration, created from the Gladys JavaScript template.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather provider, demo scene entries and demo widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-apple-sante-health-auto-export/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-apple-sante-health-auto-export/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-apple-sante-health-auto-export/releases/tag/v1.1.0
