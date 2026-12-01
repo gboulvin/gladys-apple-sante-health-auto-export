@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Apple Santé integration, created from the Gladys JavaScript template.
+- Health Auto Export webhook (relayed by Gladys Plus): an "Apple Santé" device with 14 sensors (steps, energy, distance, exercise, flights, sleep, heart rate, resting heart rate, blood oxygen, respiratory rate, weight, body fat, blood pressure).
+- Scene triggers "Health metric received" and "Workout received", scene action "Read a health metric", dashboard widget "Health summary", and a "Check the webhook" button.
+- Descriptions and texts in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1): no upgrade needed.
+
+### Removed
+
+- The template demo devices, weather provider, demo scene entries and demo widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-apple-sante-health-auto-export/commits/main
