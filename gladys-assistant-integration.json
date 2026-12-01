@@ -3,177 +3,573 @@
   "type": "device",
   "name": "Apple Santé",
   "description": {
-    "en": "Données Apple Santé via export automatique",
-    "fr": "Intégration Apple Santé (Health Auto Export) pour Gladys Assistant.",
-    "de": "Apple Santé (Health Auto Export)-Integration für Gladys Assistant.",
-    "es": "Integración de Apple Santé (Health Auto Export) para Gladys Assistant."
+    "en": "Apple Health data (steps, heart rate, sleep...) via Health Auto Export",
+    "fr": "Données Apple Santé (pas, cœur, sommeil...) via Health Auto Export",
+    "de": "Apple-Health-Daten (Schritte, Puls, Schlaf...) via Health Auto Export",
+    "es": "Datos de Apple Salud (pasos, pulso, sueño...) con Health Auto Export"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-apple-sante-health-auto-export:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-apple-sante-health-auto-export/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "1. Paste your Gladys Plus Open API key in the webhooks block to get the public URL. 2. In Health Auto Export, create an automation of type REST API, format JSON, paste the URL, pick the metrics and the workouts, and use the Day aggregation. The URL is a secret: do not share it.",
+        "fr": "1. Collez votre clé d'API ouverte Gladys Plus dans le bloc des webhooks pour obtenir l'URL publique. 2. Dans Health Auto Export, créez une automatisation de type API REST, format JSON, collez l'URL, choisissez les métriques et les entraînements, avec l'agrégation par jour. L'URL est un secret : ne la partagez pas.",
+        "de": "1. Füge deinen Gladys-Plus-Open-API-Schlüssel im Webhook-Block ein, um die öffentliche URL zu erhalten. 2. Erstelle in Health Auto Export eine Automatisierung vom Typ REST API, Format JSON, füge die URL ein, wähle Metriken und Workouts und die Tagesaggregation. Die URL ist geheim: nicht weitergeben.",
+        "es": "1. Pega tu clave de API abierta de Gladys Plus en el bloque de webhooks para obtener la URL pública. 2. En Health Auto Export, crea una automatización de tipo REST API, formato JSON, pega la URL, elige las métricas y los entrenamientos y la agregación por día. La URL es secreta: no la compartas."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.healthyapps.dev/",
+          "label": {
+            "en": "Health Auto Export website",
+            "fr": "Site de Health Auto Export",
+            "de": "Website von Health Auto Export",
+            "es": "Sitio de Health Auto Export"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "heart_rate_mode",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Heart rate value",
+        "fr": "Valeur du rythme cardiaque",
+        "de": "Herzfrequenzwert",
+        "es": "Valor de la frecuencia cardíaca"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Which value to keep when the export aggregates the heart rate.",
+        "fr": "Valeur conservée quand l'export agrège le rythme cardiaque.",
+        "de": "Welcher Wert gilt, wenn der Export die Herzfrequenz aggregiert.",
+        "es": "Valor que se conserva cuando la exportación agrega la frecuencia cardíaca."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "Avg",
+      "options": [
+        {
+          "value": "Min",
+          "label": {
+            "en": "Minimum",
+            "fr": "Minimum",
+            "de": "Minimum",
+            "es": "Mínimo"
+          }
+        },
+        {
+          "value": "Avg",
+          "label": {
+            "en": "Average",
+            "fr": "Moyenne",
+            "de": "Durchschnitt",
+            "es": "Promedio"
+          }
+        },
+        {
+          "value": "Max",
+          "label": {
+            "en": "Maximum",
+            "fr": "Maximum",
+            "de": "Maximum",
+            "es": "Máximo"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "check_webhook",
+      "label": {
+        "en": "Check the webhook",
+        "fr": "Vérifier le webhook",
+        "de": "Webhook prüfen",
+        "es": "Comprobar el webhook"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "metric_updated",
+      "label": {
+        "en": "Health metric received",
+        "fr": "Mesure de santé reçue",
+        "de": "Gesundheitswert empfangen",
+        "es": "Medida de salud recibida"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An export brought a new value for a health metric.",
+        "fr": "Un export a apporté une nouvelle valeur pour une mesure de santé.",
+        "de": "Ein Export brachte einen neuen Wert für einen Gesundheitswert.",
+        "es": "Una exportación trajo un nuevo valor de una medida de salud."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "metric",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Metrics",
+            "fr": "Mesures",
+            "de": "Werte",
+            "es": "Medidas"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "steps",
+              "label": {
+                "en": "Steps",
+                "fr": "Pas",
+                "de": "Schritte",
+                "es": "Pasos"
+              }
+            },
+            {
+              "value": "active_energy",
+              "label": {
+                "en": "Active energy",
+                "fr": "Énergie active",
+                "de": "Aktive Energie",
+                "es": "Energía activa"
+              }
+            },
+            {
+              "value": "distance",
+              "label": {
+                "en": "Distance",
+                "fr": "Distance",
+                "de": "Distanz",
+                "es": "Distancia"
+              }
+            },
+            {
+              "value": "exercise_minutes",
+              "label": {
+                "en": "Exercise time",
+                "fr": "Temps d'exercice",
+                "de": "Trainingszeit",
+                "es": "Tiempo de ejercicio"
+              }
+            },
+            {
+              "value": "flights_climbed",
+              "label": {
+                "en": "Flights climbed",
+                "fr": "Étages montés",
+                "de": "Gestiegene Etagen",
+                "es": "Pisos subidos"
+              }
+            },
+            {
+              "value": "sleep_hours",
+              "label": {
+                "en": "Sleep",
+                "fr": "Sommeil",
+                "de": "Schlaf",
+                "es": "Sueño"
+              }
+            },
+            {
+              "value": "heart_rate",
+              "label": {
+                "en": "Heart rate",
+                "fr": "Rythme cardiaque",
+                "de": "Herzfrequenz",
+                "es": "Frecuencia cardíaca"
+              }
+            },
+            {
+              "value": "resting_heart_rate",
+              "label": {
+                "en": "Resting heart rate",
+                "fr": "Rythme cardiaque au repos",
+                "de": "Ruheherzfrequenz",
+                "es": "Frecuencia cardíaca en reposo"
+              }
+            },
+            {
+              "value": "blood_oxygen",
+              "label": {
+                "en": "Blood oxygen",
+                "fr": "Oxygène sanguin",
+                "de": "Blutsauerstoff",
+                "es": "Oxígeno en sangre"
+              }
+            },
+            {
+              "value": "respiratory_rate",
+              "label": {
+                "en": "Respiratory rate",
+                "fr": "Fréquence respiratoire",
+                "de": "Atemfrequenz",
+                "es": "Frecuencia respiratoria"
+              }
+            },
+            {
+              "value": "weight",
+              "label": {
+                "en": "Weight",
+                "fr": "Poids",
+                "de": "Gewicht",
+                "es": "Peso"
+              }
+            },
+            {
+              "value": "body_fat",
+              "label": {
+                "en": "Body fat",
+                "fr": "Masse grasse",
+                "de": "Körperfett",
+                "es": "Grasa corporal"
+              }
+            },
+            {
+              "value": "blood_pressure_systolic",
+              "label": {
+                "en": "Systolic pressure",
+                "fr": "Tension systolique",
+                "de": "Systolischer Druck",
+                "es": "Presión sistólica"
+              }
+            },
+            {
+              "value": "blood_pressure_diastolic",
+              "label": {
+                "en": "Diastolic pressure",
+                "fr": "Tension diastolique",
+                "de": "Diastolischer Druck",
+                "es": "Presión diastólica"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "metric",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Metric",
+            "fr": "Mesure",
+            "de": "Wert",
+            "es": "Medida"
+          }
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": {
+            "en": "Value",
+            "fr": "Valeur",
+            "de": "Wert",
+            "es": "Valor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "workout_finished",
+      "label": {
+        "en": "Workout received",
+        "fr": "Entraînement reçu",
+        "de": "Workout empfangen",
+        "es": "Entrenamiento recibido"
+      },
+      "description": {
+        "en": "An export brought a workout that was not known yet.",
+        "fr": "Un export a apporté un entraînement encore inconnu.",
+        "de": "Ein Export brachte ein noch unbekanntes Workout.",
+        "es": "Una exportación trajo un entrenamiento aún desconocido."
+      },
+      "fields": [
+        {
+          "key": "workout",
+          "type": "string",
+          "label": {
+            "en": "Workout type (e.g. Running)",
+            "fr": "Type d'entraînement (ex. Course)",
+            "de": "Workout-Typ (z. B. Laufen)",
+            "es": "Tipo de entrenamiento (p. ej. Correr)"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "workout",
+          "type": "string",
+          "label": {
+            "en": "Workout type",
+            "fr": "Type d'entraînement",
+            "de": "Workout-Typ",
+            "es": "Tipo de entrenamiento"
+          }
+        },
+        {
+          "key": "duration_minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration (min)",
+            "fr": "Durée (min)",
+            "de": "Dauer (Min.)",
+            "es": "Duración (min)"
+          }
+        },
+        {
+          "key": "distance_km",
+          "type": "number",
+          "label": {
+            "en": "Distance (km)",
+            "fr": "Distance (km)",
+            "de": "Distanz (km)",
+            "es": "Distancia (km)"
+          }
+        },
+        {
+          "key": "energy_kcal",
+          "type": "number",
+          "label": {
+            "en": "Active energy (kcal)",
+            "fr": "Énergie active (kcal)",
+            "de": "Aktive Energie (kcal)",
+            "es": "Energía activa (kcal)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_metric",
+      "label": {
+        "en": "Read a health metric",
+        "fr": "Lire une mesure de santé",
+        "de": "Gesundheitswert lesen",
+        "es": "Leer una medida de salud"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Gets the last value received for a health metric.",
+        "fr": "Récupère la dernière valeur reçue pour une mesure de santé.",
+        "de": "Liefert den zuletzt empfangenen Wert eines Gesundheitswerts.",
+        "es": "Obtiene el último valor recibido de una medida de salud."
+      },
+      "timeout_seconds": 10,
       "fields": [
         {
-          "key": "device",
+          "key": "metric",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Metric",
+            "fr": "Mesure",
+            "de": "Wert",
+            "es": "Medida"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "steps",
+              "label": {
+                "en": "Steps",
+                "fr": "Pas",
+                "de": "Schritte",
+                "es": "Pasos"
+              }
+            },
+            {
+              "value": "active_energy",
+              "label": {
+                "en": "Active energy",
+                "fr": "Énergie active",
+                "de": "Aktive Energie",
+                "es": "Energía activa"
+              }
+            },
+            {
+              "value": "distance",
+              "label": {
+                "en": "Distance",
+                "fr": "Distance",
+                "de": "Distanz",
+                "es": "Distancia"
+              }
+            },
+            {
+              "value": "exercise_minutes",
+              "label": {
+                "en": "Exercise time",
+                "fr": "Temps d'exercice",
+                "de": "Trainingszeit",
+                "es": "Tiempo de ejercicio"
+              }
+            },
+            {
+              "value": "flights_climbed",
+              "label": {
+                "en": "Flights climbed",
+                "fr": "Étages montés",
+                "de": "Gestiegene Etagen",
+                "es": "Pisos subidos"
+              }
+            },
+            {
+              "value": "sleep_hours",
+              "label": {
+                "en": "Sleep",
+                "fr": "Sommeil",
+                "de": "Schlaf",
+                "es": "Sueño"
+              }
+            },
+            {
+              "value": "heart_rate",
+              "label": {
+                "en": "Heart rate",
+                "fr": "Rythme cardiaque",
+                "de": "Herzfrequenz",
+                "es": "Frecuencia cardíaca"
+              }
+            },
+            {
+              "value": "resting_heart_rate",
+              "label": {
+                "en": "Resting heart rate",
+                "fr": "Rythme cardiaque au repos",
+                "de": "Ruheherzfrequenz",
+                "es": "Frecuencia cardíaca en reposo"
+              }
+            },
+            {
+              "value": "blood_oxygen",
+              "label": {
+                "en": "Blood oxygen",
+                "fr": "Oxygène sanguin",
+                "de": "Blutsauerstoff",
+                "es": "Oxígeno en sangre"
+              }
+            },
+            {
+              "value": "respiratory_rate",
+              "label": {
+                "en": "Respiratory rate",
+                "fr": "Fréquence respiratoire",
+                "de": "Atemfrequenz",
+                "es": "Frecuencia respiratoria"
+              }
+            },
+            {
+              "value": "weight",
+              "label": {
+                "en": "Weight",
+                "fr": "Poids",
+                "de": "Gewicht",
+                "es": "Peso"
+              }
+            },
+            {
+              "value": "body_fat",
+              "label": {
+                "en": "Body fat",
+                "fr": "Masse grasse",
+                "de": "Körperfett",
+                "es": "Grasa corporal"
+              }
+            },
+            {
+              "value": "blood_pressure_systolic",
+              "label": {
+                "en": "Systolic pressure",
+                "fr": "Tension systolique",
+                "de": "Systolischer Druck",
+                "es": "Presión sistólica"
+              }
+            },
+            {
+              "value": "blood_pressure_diastolic",
+              "label": {
+                "en": "Diastolic pressure",
+                "fr": "Tension diastolique",
+                "de": "Diastolischer Druck",
+                "es": "Presión diastólica"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "available",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Value known",
+            "fr": "Valeur connue",
+            "de": "Wert bekannt",
+            "es": "Valor conocido"
+          }
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": {
+            "en": "Value",
+            "fr": "Valeur",
+            "de": "Wert",
+            "es": "Valor"
+          }
+        },
+        {
+          "key": "measured_at",
+          "type": "string",
+          "label": {
+            "en": "Measured at",
+            "fr": "Mesurée le",
+            "de": "Gemessen am",
+            "es": "Medido el"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "health_summary",
+      "label": {
+        "en": "Health summary",
+        "fr": "Résumé santé",
+        "de": "Gesundheitsübersicht",
+        "es": "Resumen de salud"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Steps, heart rate, sleep, weight and the last export.",
+        "fr": "Pas, rythme cardiaque, sommeil, poids et dernier export.",
+        "de": "Schritte, Puls, Schlaf, Gewicht und letzter Export.",
+        "es": "Pasos, pulso, sueño, peso y última exportación."
+      },
+      "icon": "heart",
       "action_timeout_seconds": 15
+    }
+  ],
+  "webhooks": [
+    {
+      "key": "health_export",
+      "label": {
+        "en": "Health Auto Export",
+        "fr": "Health Auto Export",
+        "de": "Health Auto Export",
+        "es": "Health Auto Export"
+      },
+      "mode": "fire_and_forget"
     }
   ]
 }
