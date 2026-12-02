@@ -26,7 +26,8 @@ export const healthExport = {
     return gladys.externalIds(DEVICE_TYPE, PLATFORM_DEVICE_ID).feature(metricKey);
   },
 
-  buildDevice(gladys) {
+  buildDevice(gladys, config = {}) {
+    const lang = config.language ?? 'fr';
     const ids = gladys.externalIds(DEVICE_TYPE, PLATFORM_DEVICE_ID);
     return {
       name: 'Apple Santé',
@@ -34,7 +35,7 @@ export const healthExport = {
       // Data is pushed by the webhook: Gladys never polls.
       should_poll: false,
       features: METRICS.map((metric) => ({
-        name: metric.name,
+        name: metric.names[lang] ?? metric.names.en,
         external_id: ids.feature(metric.key),
         category: metric.category,
         type: metric.type,

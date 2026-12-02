@@ -6,6 +6,7 @@
 import { createLogger } from '@gladysassistant/integration-sdk';
 import { parsePayload } from './metrics.js';
 import { healthExport, SCENE_TRIGGERS } from './devices/healthExport.js';
+import { buildDiscoveredDevices } from './devices/index.js';
 import { lastValues, rememberWorkout, sync } from './state.js';
 
 const logger = createLogger({ name: 'webhook' });
@@ -18,7 +19,10 @@ export const WEBHOOK_KEY = 'health_export';
  */
 export async function handleExport(gladys, { body, config }) {
   const { readings, workouts } = parsePayload(body, config);
+  const firstExport = !sync.receivedAt;
   sync.receivedAt = new Date();
+  // The webhook is proven to work: offer the device, before the states.
+  if (firstExport) await gladys.publishDiscoveredDevices(buildDiscoveredDevices(gladys, config));
 
   if (readings.length > 0) {
     await gladys.publishStates(

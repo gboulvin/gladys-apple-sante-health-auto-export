@@ -25,7 +25,7 @@ const TO_HOURS = { hr: 1, h: 1, min: 1 / 60 };
 export const METRICS = [
   {
     key: 'steps',
-    name: 'Steps',
+    names: { en: 'Steps', fr: 'Pas', de: 'Schritte', es: 'Pasos' },
     source: 'step_count',
     category: CATEGORY.COUNTER_SENSOR,
     type: TYPE.SENSOR.INTEGER,
@@ -35,7 +35,12 @@ export const METRICS = [
   },
   {
     key: 'active_energy',
-    name: 'Active energy (kcal)',
+    names: {
+      en: 'Active energy (kcal)',
+      fr: 'Énergie active (kcal)',
+      de: 'Aktive Energie (kcal)',
+      es: 'Energía activa (kcal)',
+    },
     source: 'active_energy',
     category: CATEGORY.COUNTER_SENSOR,
     type: TYPE.SENSOR.DECIMAL,
@@ -46,7 +51,12 @@ export const METRICS = [
   },
   {
     key: 'distance',
-    name: 'Walking + running distance',
+    names: {
+      en: 'Walking + running distance',
+      fr: 'Distance marche + course',
+      de: 'Geh- und Laufstrecke',
+      es: 'Distancia caminando + corriendo',
+    },
     source: 'walking_running_distance',
     category: CATEGORY.DISTANCE_SENSOR,
     type: TYPE.SENSOR.DECIMAL,
@@ -58,7 +68,12 @@ export const METRICS = [
   },
   {
     key: 'exercise_minutes',
-    name: 'Exercise time',
+    names: {
+      en: 'Exercise time',
+      fr: "Temps d'exercice",
+      de: 'Trainingszeit',
+      es: 'Tiempo de ejercicio',
+    },
     source: 'apple_exercise_time',
     category: CATEGORY.DURATION,
     type: TYPE.SENSOR.INTEGER,
@@ -69,7 +84,12 @@ export const METRICS = [
   },
   {
     key: 'flights_climbed',
-    name: 'Flights climbed',
+    names: {
+      en: 'Flights climbed',
+      fr: 'Étages montés',
+      de: 'Gestiegene Etagen',
+      es: 'Pisos subidos',
+    },
     source: 'flights_climbed',
     category: CATEGORY.COUNTER_SENSOR,
     type: TYPE.SENSOR.INTEGER,
@@ -79,7 +99,12 @@ export const METRICS = [
   },
   {
     key: 'sleep_hours',
-    name: 'Sleep (hours)',
+    names: {
+      en: 'Sleep (hours)',
+      fr: 'Sommeil (heures)',
+      de: 'Schlaf (Stunden)',
+      es: 'Sueño (horas)',
+    },
     source: 'sleep_analysis',
     fields: ['totalSleep', 'asleep', 'qty'],
     category: CATEGORY.DURATION,
@@ -91,7 +116,12 @@ export const METRICS = [
   },
   {
     key: 'heart_rate',
-    name: 'Heart rate (bpm)',
+    names: {
+      en: 'Heart rate (bpm)',
+      fr: 'Rythme cardiaque (bpm)',
+      de: 'Herzfrequenz (bpm)',
+      es: 'Frecuencia cardíaca (lpm)',
+    },
     source: 'heart_rate',
     // Aggregated exports carry Min / Avg / Max: the `heart_rate_mode` config.
     fields: (config) => [config.heart_rate_mode, 'qty'],
@@ -102,7 +132,12 @@ export const METRICS = [
   },
   {
     key: 'resting_heart_rate',
-    name: 'Resting heart rate (bpm)',
+    names: {
+      en: 'Resting heart rate (bpm)',
+      fr: 'Rythme cardiaque au repos (bpm)',
+      de: 'Ruheherzfrequenz (bpm)',
+      es: 'Frecuencia cardíaca en reposo (lpm)',
+    },
     source: 'resting_heart_rate',
     category: CATEGORY.UNKNOWN,
     type: TYPE.SENSOR.DECIMAL,
@@ -111,7 +146,12 @@ export const METRICS = [
   },
   {
     key: 'blood_oxygen',
-    name: 'Blood oxygen',
+    names: {
+      en: 'Blood oxygen',
+      fr: 'Oxygène dans le sang',
+      de: 'Blutsauerstoff',
+      es: 'Oxígeno en sangre',
+    },
     source: 'blood_oxygen_saturation',
     category: CATEGORY.UNKNOWN,
     type: TYPE.SENSOR.DECIMAL,
@@ -121,7 +161,12 @@ export const METRICS = [
   },
   {
     key: 'respiratory_rate',
-    name: 'Respiratory rate (breaths/min)',
+    names: {
+      en: 'Respiratory rate (breaths/min)',
+      fr: 'Fréquence respiratoire (resp./min)',
+      de: 'Atemfrequenz (Atemzüge/min)',
+      es: 'Frecuencia respiratoria (resp./min)',
+    },
     source: 'respiratory_rate',
     category: CATEGORY.UNKNOWN,
     type: TYPE.SENSOR.DECIMAL,
@@ -130,7 +175,7 @@ export const METRICS = [
   },
   {
     key: 'weight',
-    name: 'Weight (kg)',
+    names: { en: 'Weight (kg)', fr: 'Poids (kg)', de: 'Gewicht (kg)', es: 'Peso (kg)' },
     source: 'weight_body_mass',
     category: CATEGORY.UNKNOWN,
     type: TYPE.SENSOR.DECIMAL,
@@ -140,7 +185,7 @@ export const METRICS = [
   },
   {
     key: 'body_fat',
-    name: 'Body fat',
+    names: { en: 'Body fat', fr: 'Masse grasse', de: 'Körperfett', es: 'Grasa corporal' },
     source: 'body_fat_percentage',
     category: CATEGORY.UNKNOWN,
     type: TYPE.SENSOR.DECIMAL,
@@ -150,7 +195,12 @@ export const METRICS = [
   },
   {
     key: 'blood_pressure_systolic',
-    name: 'Systolic blood pressure (mmHg)',
+    names: {
+      en: 'Systolic blood pressure (mmHg)',
+      fr: 'Tension systolique (mmHg)',
+      de: 'Systolischer Blutdruck (mmHg)',
+      es: 'Presión sistólica (mmHg)',
+    },
     source: 'blood_pressure',
     fields: ['systolic'],
     category: CATEGORY.UNKNOWN,
@@ -160,7 +210,12 @@ export const METRICS = [
   },
   {
     key: 'blood_pressure_diastolic',
-    name: 'Diastolic blood pressure (mmHg)',
+    names: {
+      en: 'Diastolic blood pressure (mmHg)',
+      fr: 'Tension diastolique (mmHg)',
+      de: 'Diastolischer Blutdruck (mmHg)',
+      es: 'Presión diastólica (mmHg)',
+    },
     source: 'blood_pressure',
     fields: ['diastolic'],
     category: CATEGORY.UNKNOWN,

@@ -41,6 +41,8 @@ function reset() {
 }
 
 test('the device is accepted by the fake Gladys, with every mandatory feature field', async () => {
+  reset();
+  sync.receivedAt = new Date();
   const gladys = createFakeGladys();
   await gladys.publishDiscoveredDevices(buildDiscoveredDevices(gladys, config));
   for (const device of buildDiscoveredDevices(gladys, config)) {
@@ -125,6 +127,8 @@ test('check_webhook tells the three states, without leaking the URL', async () =
   const message = await ACTIONS.check_webhook(ready);
   assert.match(message.en, /2024-05-02/);
   assert.ok(!JSON.stringify(message).includes('secret-token'));
+  // Verified: the device is now offered.
+  assert.equal(ready.fake.discoveredDevices?.length ?? 0, 1);
 });
 
 test('the widget content is valid and its tiles are published features', async () => {
@@ -132,6 +136,7 @@ test('the widget content is valid and its tiles are published features', async (
   const gladys = createFakeGladys();
   const content = await WIDGETS[HEALTH_SUMMARY_WIDGET].get(gladys, { config });
   assert.deepEqual(validateWidgetContent(content), []);
+  sync.receivedAt = new Date(); // the device is offered only once data has arrived
   const featureIds = new Set(
     buildDiscoveredDevices(gladys, config).flatMap((d) => d.features.map((f) => f.external_id)),
   );
@@ -139,7 +144,6 @@ test('the widget content is valid and its tiles are published features', async (
   assert.ok(tiles.length > 0);
   for (const tile of tiles) assert.ok(featureIds.has(tile.device_feature));
 
-  sync.receivedAt = new Date();
   assert.deepEqual(
     validateWidgetContent(await WIDGETS[HEALTH_SUMMARY_WIDGET].get(gladys, { config })),
     [],
@@ -153,4 +157,26 @@ test('config defaults mirror the manifest and bad values fall back', () => {
     assert.equal(config[field.key], field.default);
   }
   assert.equal(normalizeConfig({ heart_rate_mode: 'x' }).heart_rate_mode, 'Avg');
+});
+
+test('no device is offered before the webhook has received an export', async () => {
+  reset();
+  assert.deepEqual(buildDiscoveredDevices(createFakeGladys(), config), []);
+
+  const gladys = createFakeGladys();
+  await handleExport(gladys, { body, config });
+  assert.equal(gladys.fake.discoveredDevices.length, 1, 'offered by the first export');
+});
+
+test('sensor names follow the language option, English as the fallback', () => {
+  reset();
+  sync.receivedAt = new Date();
+  const gladys = createFakeGladys();
+  const nameOf = (language) =>
+    buildDiscoveredDevices(gladys, normalizeConfig({ language }))[0].features[0].name;
+  assert.equal(nameOf('fr'), 'Pas');
+  assert.equal(nameOf('de'), 'Schritte');
+  assert.equal(nameOf('es'), 'Pasos');
+  assert.equal(nameOf('en'), 'Steps');
+  assert.equal(nameOf('xx'), 'Pas', 'unknown language falls back to the default');
 });
