@@ -10,6 +10,15 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- "Sensor names language" option (English, French, German, Spanish; French by default): the sensor names of the Apple Santé device are translated. It applies when the device is added.
+- The documentation and the configuration screen explain the prerequisites (Gladys Plus, the paid REST API automation of Health Auto Export) and that the device starts empty.
+
+### Changed
+
+- The "Apple Santé" device is no longer offered at install time: it appears in the discovered devices once the webhook has received a first export, or when "Check the webhook" finds one.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added

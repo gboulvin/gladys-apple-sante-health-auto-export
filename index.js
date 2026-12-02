@@ -18,9 +18,15 @@ const gladys = new GladysIntegration();
 // Current configuration (hot-reloaded via onConfigUpdated).
 let config = normalizeConfig();
 
+// Empty until the webhook has received an export (see buildDiscoveredDevices).
+async function publishDevices() {
+  const devices = buildDiscoveredDevices(gladys, config);
+  if (devices.length > 0) await gladys.publishDiscoveredDevices(devices);
+}
+
 // Discovery: Gladys asks for the list of devices.
 gladys.onScanRequest(async () => {
-  await gladys.publishDiscoveredDevices(buildDiscoveredDevices(gladys, config));
+  await publishDevices();
 });
 
 // Health Auto Export posts here, through the Gladys Plus relay. Fire-and-forget:
@@ -51,13 +57,13 @@ for (const [widgetKey, widget] of Object.entries(WIDGETS)) {
 
 gladys.onConfigUpdated(async (newConfig) => {
   config = normalizeConfig(newConfig);
-  await gladys.publishDiscoveredDevices(buildDiscoveredDevices(gladys, config));
+  await publishDevices();
 });
 
 gladys.on('connected', async () => {
   try {
     config = normalizeConfig(await gladys.getConfig());
-    await gladys.publishDiscoveredDevices(buildDiscoveredDevices(gladys, config));
+    await publishDevices();
     refreshWidgets(gladys);
     await gladys.setConnectionStatus(true);
   } catch (err) {

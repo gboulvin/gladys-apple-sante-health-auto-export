@@ -25,10 +25,10 @@
         "es": "Primeros pasos"
       },
       "description": {
-        "en": "1. Paste your Gladys Plus Open API key in the webhooks block to get the public URL. 2. In Health Auto Export, create an automation of type REST API, format JSON, paste the URL, pick the metrics and the workouts, and use the Day aggregation. The URL is a secret: do not share it.",
-        "fr": "1. Collez votre clé d'API ouverte Gladys Plus dans le bloc des webhooks pour obtenir l'URL publique. 2. Dans Health Auto Export, créez une automatisation de type API REST, format JSON, collez l'URL, choisissez les métriques et les entraînements, avec l'agrégation par jour. L'URL est un secret : ne la partagez pas.",
-        "de": "1. Füge deinen Gladys-Plus-Open-API-Schlüssel im Webhook-Block ein, um die öffentliche URL zu erhalten. 2. Erstelle in Health Auto Export eine Automatisierung vom Typ REST API, Format JSON, füge die URL ein, wähle Metriken und Workouts und die Tagesaggregation. Die URL ist geheim: nicht weitergeben.",
-        "es": "1. Pega tu clave de API abierta de Gladys Plus en el bloque de webhooks para obtener la URL pública. 2. En Health Auto Export, crea una automatización de tipo REST API, formato JSON, pega la URL, elige las métricas y los entrenamientos y la agregación por día. La URL es secreta: no la compartas."
+        "en": "1. Paste your Gladys Plus Open API key in the webhooks block to get the public URL. 2. In Health Auto Export, create an automation of type REST API, format JSON, paste the URL, pick the metrics and the workouts, and use the Day aggregation. The URL is a secret: do not share it. The Apple Santé device appears in the discovered devices once a first export has arrived (use Check the webhook). Health Auto Export's REST API automation is a paid feature of the app.",
+        "fr": "1. Collez votre clé d'API ouverte Gladys Plus dans le bloc des webhooks pour obtenir l'URL publique. 2. Dans Health Auto Export, créez une automatisation de type API REST, format JSON, collez l'URL, choisissez les métriques et les entraînements, avec l'agrégation par jour. L'URL est un secret : ne la partagez pas. L'appareil Apple Santé apparaît dans les appareils découverts dès qu'un premier export est arrivé (bouton Vérifier le webhook). L'automatisation API REST de Health Auto Export est une option payante de l'application.",
+        "de": "1. Füge deinen Gladys-Plus-Open-API-Schlüssel im Webhook-Block ein, um die öffentliche URL zu erhalten. 2. Erstelle in Health Auto Export eine Automatisierung vom Typ REST API, Format JSON, füge die URL ein, wähle Metriken und Workouts und die Tagesaggregation. Die URL ist geheim: nicht weitergeben. Das Gerät Apple Santé erscheint unter den gefundenen Geräten, sobald ein erster Export angekommen ist (Webhook prüfen). Die REST-API-Automatisierung von Health Auto Export ist eine kostenpflichtige Funktion der App.",
+        "es": "1. Pega tu clave de API abierta de Gladys Plus en el bloque de webhooks para obtener la URL pública. 2. En Health Auto Export, crea una automatización de tipo REST API, formato JSON, pega la URL, elige las métricas y los entrenamientos y la agregación por día. La URL es secreta: no la compartas. El dispositivo Apple Santé aparece en los dispositivos descubiertos cuando llega una primera exportación (Comprobar el webhook). La automatización REST API de Health Auto Export es una función de pago de la app."
       },
       "links": [
         {
@@ -38,6 +38,62 @@
             "fr": "Site de Health Auto Export",
             "de": "Website von Health Auto Export",
             "es": "Sitio de Health Auto Export"
+          }
+        }
+      ]
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "label": {
+        "en": "Sensor names language",
+        "fr": "Langue des noms de capteurs",
+        "de": "Sprache der Sensornamen",
+        "es": "Idioma de los nombres de sensores"
+      },
+      "description": {
+        "en": "Language of the sensor names of the Apple Santé device. Applied when the device is added: change it before adding.",
+        "fr": "Langue des noms des capteurs de l'appareil Apple Santé. Appliquée à l'ajout de l'appareil : changez-la avant de l'ajouter.",
+        "de": "Sprache der Sensornamen des Geräts Apple Santé. Gilt beim Hinzufügen des Geräts: vorher ändern.",
+        "es": "Idioma de los nombres de sensores del dispositivo Apple Santé. Se aplica al añadir el dispositivo: cámbialo antes de añadirlo."
+      },
+      "required": false,
+      "default": "fr",
+      "options": [
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
           }
         }
       ]
