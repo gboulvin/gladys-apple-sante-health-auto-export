@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-02
+
 ### Added
 
 - "Sensor names language" option (English, French, German, Spanish; French by default): the sensor names of the Apple Santé device are translated. It applies when the device is added.
@@ -36,5 +38,6 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather provider, demo scene entries and demo widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-apple-sante-health-auto-export/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-apple-sante-health-auto-export/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/gboulvin/gladys-apple-sante-health-auto-export/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-apple-sante-health-auto-export/releases/tag/v1.1.0
